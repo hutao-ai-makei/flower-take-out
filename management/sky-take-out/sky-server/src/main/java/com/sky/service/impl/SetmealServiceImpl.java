@@ -126,4 +126,17 @@ public class SetmealServiceImpl implements SetmealService {
 
         setmealMapper.update(setmeal);
     }
+
+    /**
+     * 套餐起售和停售
+     * @param status
+     * @param id
+     */
+    public void startOrStop(Integer status, Long id) {
+        Setmeal setmeal = Setmeal.builder()
+                .id(id)
+                .status(status)
+                .build();
+        setmealMapper.update(setmeal);
+    }
 }
