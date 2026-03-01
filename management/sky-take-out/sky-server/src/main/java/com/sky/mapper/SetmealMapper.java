@@ -6,11 +6,20 @@ import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
+import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface SetmealMapper {
+
+    /**
+     * 套餐删除
+     * @param ids
+     */
+    void deleteByIds(List<Long> ids);
 
     /**
      * 根据分类id查询套餐的数量
@@ -28,9 +37,16 @@ public interface SetmealMapper {
     void insert(Setmeal setmeal);
 
     /**
-     * 菜品分页查询
+     * 套餐分页查询
      * @param setmealPageQueryDTO
      * @return
      */
-    Page<DishVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+    Page<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    /**
+     * genju1
+     * @param id
+     * @return
+     */
+    Setmeal getById(Long id);
 }

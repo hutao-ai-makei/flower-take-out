@@ -23,5 +23,9 @@ public interface SetmealDishMapper {
      */
     void insertBatch(List<SetmealDish> setmealDishes);
 
-
+    /**
+     * 删除套餐的同时删除菜品表中数据
+     * @param ids
+     */
+    void deleteBySetmealIds(List<Long> ids);
 }
