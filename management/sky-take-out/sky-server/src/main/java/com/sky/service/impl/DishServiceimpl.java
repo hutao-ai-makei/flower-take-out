@@ -21,6 +21,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -167,5 +169,25 @@ public class DishServiceimpl implements DishService{
                 .build();
         // 调用 Mapper 的通用 update 方法
         dishMapper.update(dish);
+    }
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    public List<DishVO> list(Long categoryId) {
+        Dish dish = Dish.builder()
+                .categoryId(categoryId)
+                .status(StatusConstant.ENABLE)
+                .build();
+        List<Dish> dishList = dishMapper.list(dish);
+        List<DishVO> dishVOList = new ArrayList<>();
+        for (Dish dish1 : dishList) {
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(dish1,dishVO);
+            dishVOList.add(dishVO);
+        }
+        return dishVOList;
     }
 }
