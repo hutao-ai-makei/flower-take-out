@@ -44,7 +44,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         //如果存在，数量加一
         if(list!=null && list.size()>0){
             ShoppingCart cart = list.get(0);
-            cart.setNumber(shoppingCart.getNumber() + 1);
+            cart.setNumber(cart.getNumber() + 1);
             //update shopping_cart set number = where ? id = ?
             shoppingCartMapper.updateNumberById(cart);
 
