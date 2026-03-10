@@ -122,20 +122,44 @@ public class OrderServiceImpl implements OrderService {
         Long userId = BaseContext.getCurrentId();
         User user = userMapper.getById(userId);
 
-        //调用微信支付接口，生成预支付交易单
-        JSONObject jsonObject = weChatPayUtil.pay(
-                ordersPaymentDTO.getOrderNumber(), //商户订单号
-                new BigDecimal(0.01), //支付金额，单位 元
-                "苍穹外卖订单", //商品描述
-                user.getOpenid() //微信用户的openid
-        );
+//        //调用微信支付接口，生成预支付交易单
+//        JSONObject jsonObject = weChatPayUtil.pay(
+//                ordersPaymentDTO.getOrderNumber(), //商户订单号
+//                new BigDecimal(0.01), //支付金额，单位 元
+//                "苍穹外卖订单", //商品描述
+//                user.getOpenid() //微信用户的openid
+//        );
+//
+//        if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
+//            throw new OrderBusinessException("该订单已支付");
+//        }
+//
+//        OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
+//        vo.setPackageStr(jsonObject.getString("package"));
+//
+//        return vo;
 
-        if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
-            throw new OrderBusinessException("该订单已支付");
+        // 根据订单号查询订单
+        Orders ordersDB = orderMapper.getByNumber(ordersPaymentDTO.getOrderNumber());
+
+        if (ordersDB == null) {
+            throw new OrderBusinessException("订单不存在");
         }
 
-        OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
-        vo.setPackageStr(jsonObject.getString("package"));
+        if (!ordersDB.getUserId().equals(userId)) {
+            throw new OrderBusinessException("订单用户不匹配");
+        }
+
+        // ===== 模拟微信支付参数 =====
+        OrderPaymentVO vo = new OrderPaymentVO();
+        vo.setTimeStamp(String.valueOf(System.currentTimeMillis()));
+        vo.setNonceStr("test_nonce");
+        vo.setPackageStr("prepay_id=test");
+        vo.setSignType("RSA");
+        vo.setPaySign("test_sign");
+
+        // ===== 模拟支付成功 =====
+        this.paySuccess(ordersPaymentDTO.getOrderNumber());
 
         return vo;
     }
