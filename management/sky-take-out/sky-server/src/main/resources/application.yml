@@ -45,7 +45,10 @@ sky:
     user-secret-key: flower
     user-ttl: 7200000
     user-token-name: authentication
-  #TODO 阿里云，oss
+    # 骑手端jwt生成配置
+    rider-secret-key: itheima-rider # 随便写个字符串，这是加密用的
+    rider-ttl: 7200000              # 令牌有效期（单位：毫秒）
+    rider-token-name: authentication # 骑手端header里传的参数名
   alioss:
     endpoint: ${sky.alioss.endpoint}
     access-key-id: ${sky.alioss.access-key-id}
@@ -54,6 +57,10 @@ sky:
   wechat:
     appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}
+      # 骑手端小程序配置
+    riderAppid: ${sky.wechat.riderAppid}
+    riderSecret: ${sky.wechat.riderSecret}
+    #商户资质
 #    mchid: ${sky.WeChat.mchid}
 #    mch-serial-no: ${sky.wechat.mch-serial-no}
 #    private-key-file-path: ${sky.wechat.private-key-file-path}
@@ -61,5 +68,7 @@ sky:
 #    we-chat-pay-cert-file-path: ${sky.wechat.we-chat-pay-cert-file-path}
 #    notify-url: ${sky.wechat.notify-url}
 #    refund-notify-url: ${sky.wechat.refund-notify-url}
+
+
 
 

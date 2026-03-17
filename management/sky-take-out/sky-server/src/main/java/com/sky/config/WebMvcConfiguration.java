@@ -1,6 +1,7 @@
 package com.sky.config;
 
 import com.sky.interceptor.JwtTokenAdminInterceptor;
+import com.sky.interceptor.JwtTokenRiderInterceptor;
 import com.sky.interceptor.JwtTokenUserInterceptor;
 import com.sky.json.JacksonObjectMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +28,8 @@ import java.util.List;
 @Configuration
 @Slf4j
 public class WebMvcConfiguration extends WebMvcConfigurationSupport {
-
+    @Autowired
+    private JwtTokenRiderInterceptor jwtTokenRiderInterceptor; // 记得先注入
     @Autowired
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
     @Autowired
@@ -48,68 +50,92 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
                 .addPathPatterns("/user/**")
                 .excludePathPatterns("/user/user/login")
                 .excludePathPatterns("/user/shop/status");
+
+        // 注册骑手端拦截器
+        registry.addInterceptor(jwtTokenRiderInterceptor)
+                .addPathPatterns("/rider/**")
+                .excludePathPatterns("/rider/common/login")
+                .excludePathPatterns("/rider/common/login", "/rider/common/register");
+
     }
 
-    /**
-     * 通过knife4j生成接口文档
-     * @return
-     */
+
+/**
+ * 通过knife4j生成接口文档
+ * @return
+ */
+@Bean
+public Docket docket1() {
+    log.info("准备生成管理端接口文档...");
+    ApiInfo apiInfo = new ApiInfoBuilder()
+            .title("鲜花外卖项目接口文档")
+            .version("2.0")
+            .description("鲜花外卖项目接口文档")
+            .build();
+    Docket docket = new Docket(DocumentationType.SWAGGER_2)
+            .groupName("管理端接口")
+            .apiInfo(apiInfo)
+            .select()
+            .apis(RequestHandlerSelectors.basePackage("com.sky.controller.admin"))
+            .paths(PathSelectors.any())
+            .build();
+    return docket;
+}
+@Bean
+public Docket docket2() {
+    log.info("准备生成用户端接口文档...");
+    ApiInfo apiInfo = new ApiInfoBuilder()
+            .title("鲜花外卖项目接口文档")
+            .version("2.0")
+            .description("鲜花外卖项目接口文档")
+            .build();
+    Docket docket = new Docket(DocumentationType.SWAGGER_2)
+            .groupName("用户端接口")
+            .apiInfo(apiInfo)
+            .select()
+            .apis(RequestHandlerSelectors.basePackage("com.sky.controller.user"))
+            .paths(PathSelectors.any())
+            .build();
+    return docket;
+}
     @Bean
-    public Docket docket1() {
-        log.info("准备生成接口文档...");
+    public Docket docket3() {
+        log.info("准备生成骑手端接口文档...");
         ApiInfo apiInfo = new ApiInfoBuilder()
-                .title("外卖项目接口文档")
+                .title("鲜花外卖项目接口文档")
                 .version("2.0")
-                .description("外卖项目接口文档")
+                .description("鲜花外卖项目接口文档")
                 .build();
-        Docket docket = new Docket(DocumentationType.SWAGGER_2)
-                .groupName("管理端接口")
+        return new Docket(DocumentationType.SWAGGER_2)
+                .groupName("骑手端接口") // 这里决定了下拉框显示的文字
                 .apiInfo(apiInfo)
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("com.sky.controller.admin"))
+                .apis(RequestHandlerSelectors.basePackage("com.sky.controller.rider"))
                 .paths(PathSelectors.any())
                 .build();
-        return docket;
-    }
-    @Bean
-    public Docket docket2() {
-        log.info("准备生成接口文档...");
-        ApiInfo apiInfo = new ApiInfoBuilder()
-                .title("外卖项目接口文档")
-                .version("2.0")
-                .description("外卖项目接口文档")
-                .build();
-        Docket docket = new Docket(DocumentationType.SWAGGER_2)
-                .groupName("用户端接口")
-                .apiInfo(apiInfo)
-                .select()
-                .apis(RequestHandlerSelectors.basePackage("com.sky.controller.user"))
-                .paths(PathSelectors.any())
-                .build();
-        return docket;
     }
 
+/**
+ * 设置静态资源映射
+ * @param registry
+ */
+protected void addResourceHandlers(ResourceHandlerRegistry registry) {
+    registry.addResourceHandler("/doc.html").addResourceLocations("classpath:/META-INF/resources/");
+    registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
+}
 
-    /**
-     * 设置静态资源映射
-     * @param registry
-     */
-    protected void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/doc.html").addResourceLocations("classpath:/META-INF/resources/");
-        registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
-    }
+/**
+ * 扩展Spring MVC框架的消息转化器
+ * @param converters
+ */
+protected void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
+    log.info("扩展消息转换器...");
+    //创建一个消息转换器对象
+    MappingJackson2HttpMessageConverter converter= new MappingJackson2HttpMessageConverter();
+    //需要为消息转换器设置一个对象转换器，对象转换器可以将java对象序列化为json数据
+    converter.setObjectMapper(new JacksonObjectMapper());
+    //将自己的消息转换器加入容器中
+    converters.add(0,converter);
+}
 
-    /**
-     * 扩展Spring MVC框架的消息转化器
-     * @param converters
-     */
-    protected void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
-        log.info("扩展消息转换器...");
-        //创建一个消息转换器对象
-        MappingJackson2HttpMessageConverter converter= new MappingJackson2HttpMessageConverter();
-        //需要为消息转换器设置一个对象转换器，对象转换器可以将java对象序列化为json数据
-        converter.setObjectMapper(new JacksonObjectMapper());
-        //将自己的消息转换器加入容器中
-        converters.add(0,converter);
-    }
 }

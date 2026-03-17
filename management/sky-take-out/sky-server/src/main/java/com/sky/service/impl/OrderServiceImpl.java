@@ -60,58 +60,58 @@ public class OrderServiceImpl implements OrderService {
      */
     @Transactional
     public OrderSubmitVO submitOrder(OrdersSubmitDTO ordersSubmitDTO) {
-
-        //处理各种业务异常（地址簿为空，购物车数据为空）
+        //异常情况的处理（收货地址为空、购物车为空）
         AddressBook addressBook = addressBookMapper.getById(ordersSubmitDTO.getAddressBookId());
         if (addressBook == null) {
-            //抛出业务异常
-            throw new AddressBookBusinessException((MessageConstant.ADDRESS_BOOK_IS_NULL));
+            throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_IS_NULL);
         }
 
-        //查询当前用户的购物车数据
         Long userId = BaseContext.getCurrentId();
         ShoppingCart shoppingCart = new ShoppingCart();
         shoppingCart.setUserId(userId);
+
+        //查询当前用户的购物车数据
         List<ShoppingCart> shoppingCartList = shoppingCartMapper.list(shoppingCart);
         if (shoppingCartList == null || shoppingCartList.size() == 0) {
-            //抛出业务异常
-            throw new ShoppingCartBusinessException((MessageConstant.SHOPPING_CART_IS_NULL));
+            throw new ShoppingCartBusinessException(MessageConstant.SHOPPING_CART_IS_NULL);
         }
 
-        //向订单表插入一条数据
-        Orders orders = new Orders();
-        BeanUtils.copyProperties(ordersSubmitDTO, orders);
-        orders.setOrderTime(LocalDateTime.now());
-        orders.setPayStatus(Orders.UN_PAID);
-        orders.setStatus(Orders.PENDING_PAYMENT);
-        orders.setNumber(String.valueOf(System.currentTimeMillis()));
-        orders.setPhone(addressBook.getPhone());
-        orders.setConsignee(addressBook.getConsignee());
-        orders.setAddressBookId(addressBook.getId());
-        orders.setUserId(userId);
+        //构造订单数据
+        Orders order = new Orders();
+        BeanUtils.copyProperties(ordersSubmitDTO,order);
+        order.setPhone(addressBook.getPhone());
+        order.setAddress(addressBook.getDetail());
+        order.setConsignee(addressBook.getConsignee());
+        order.setNumber(String.valueOf(System.currentTimeMillis()));
+        order.setUserId(userId);
+        order.setStatus(Orders.PENDING_PAYMENT);
+        order.setPayStatus(Orders.UN_PAID);
+        order.setOrderTime(LocalDateTime.now());
 
-        orderMapper.insert(orders);
+        //向订单表插入1条数据
+        orderMapper.insert(order);
 
+        //订单明细数据
         List<OrderDetail> orderDetailList = new ArrayList<>();
-        //向订单明细表插入n条数据
         for (ShoppingCart cart : shoppingCartList) {
             OrderDetail orderDetail = new OrderDetail();
             BeanUtils.copyProperties(cart, orderDetail);
-            orderDetail.setOrderId(orders.getId());
+            orderDetail.setOrderId(order.getId());
             orderDetailList.add(orderDetail);
         }
 
+        //向明细表插入n条数据
         orderDetailMapper.insertBatch(orderDetailList);
 
-        //清空当前用户的购物车数据
+        //清理购物车中的数据
         shoppingCartMapper.deleteByUserId(userId);
 
-        //封装VO返回结果
+        //封装返回结果
         OrderSubmitVO orderSubmitVO = OrderSubmitVO.builder()
-                .id(orders.getId())
-                .orderTime(orders.getOrderTime())
-                .orderNumber(orders.getNumber())
-                .orderAmount(orders.getAmount())
+                .id(order.getId())
+                .orderNumber(order.getNumber())
+                .orderAmount(order.getAmount())
+                .orderTime(order.getOrderTime())
                 .build();
 
         return orderSubmitVO;
@@ -128,48 +128,36 @@ public class OrderServiceImpl implements OrderService {
         Long userId = BaseContext.getCurrentId();
         User user = userMapper.getById(userId);
 
-//        //调用微信支付接口，生成预支付交易单
+        //调用微信支付接口，生成预支付交易单
 //        JSONObject jsonObject = weChatPayUtil.pay(
 //                ordersPaymentDTO.getOrderNumber(), //商户订单号
 //                new BigDecimal(0.01), //支付金额，单位 元
-//                "苍穹外卖订单", //商品描述
+//                "鲜花外卖订单", //商品描述
 //                user.getOpenid() //微信用户的openid
 //        );
-//
+
 //        if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
 //            throw new OrderBusinessException("该订单已支付");
 //        }
 //
 //        OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
 //        vo.setPackageStr(jsonObject.getString("package"));
-//
-//        return vo;
 
-        // 根据订单号查询订单
-        Orders ordersDB = orderMapper.getByNumber(ordersPaymentDTO.getOrderNumber());
-
-        if (ordersDB == null) {
-            throw new OrderBusinessException("订单不存在");
-        }
-
-        if (!ordersDB.getUserId().equals(userId)) {
-            throw new OrderBusinessException("订单用户不匹配");
-        }
-
-        // ===== 模拟微信支付参数 =====
+        //模拟微信支付
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("code", "SUCCESS"); // 模拟请求成功
         OrderPaymentVO vo = new OrderPaymentVO();
-        vo.setTimeStamp(String.valueOf(System.currentTimeMillis()));
-        vo.setNonceStr("test_nonce");
-        vo.setPackageStr("prepay_id=test");
+        vo.setNonceStr("mock_nonce_str");
+        vo.setPaySign("mock_pay_sign");
+        vo.setPackageStr("prepay_id=mock_123456");
+        vo.setTimeStamp(String.valueOf(System.currentTimeMillis() / 1000));
         vo.setSignType("RSA");
-        vo.setPaySign("test_sign");
 
-        // ===== 模拟支付成功 =====
         this.paySuccess(ordersPaymentDTO.getOrderNumber());
+
 
         return vo;
     }
-
     /**
      * 支付成功，修改订单状态
      *
@@ -286,11 +274,11 @@ public class OrderServiceImpl implements OrderService {
         // 订单处于待接单状态下取消，需要进行退款
         if (ordersDB.getStatus().equals(Orders.TO_BE_CONFIRMED)) {
             //调用微信支付退款接口
-            weChatPayUtil.refund(
-                    ordersDB.getNumber(), //商户订单号
-                    ordersDB.getNumber(), //商户退款单号
-                    new BigDecimal(0.01),//退款金额，单位 元
-                    new BigDecimal(0.01));//原订单金额
+//            weChatPayUtil.refund(
+//                    ordersDB.getNumber(), //商户订单号
+//                    ordersDB.getNumber(), //商户退款单号
+//                    new BigDecimal(0.01),//退款金额，单位 元
+//                    new BigDecimal(0.01));//原订单金额
 
             //支付状态修改为 退款
             orders.setPayStatus(Orders.REFUND);
@@ -440,12 +428,12 @@ public class OrderServiceImpl implements OrderService {
         Integer payStatus = ordersDB.getPayStatus();
         if (payStatus == Orders.PAID) {
             //用户已支付，需要退款
-            String refund = weChatPayUtil.refund(
-                    ordersDB.getNumber(),
-                    ordersDB.getNumber(),
-                    new BigDecimal(0.01),
-                    new BigDecimal(0.01));
-            log.info("申请退款：{}", refund);
+//            String refund = weChatPayUtil.refund(
+//                    ordersDB.getNumber(),
+//                    ordersDB.getNumber(),
+//                    new BigDecimal(0.01),
+//                    new BigDecimal(0.01));
+  //          log.info("申请退款：{}", refund);
         }
 
         // 拒单需要退款，根据订单id更新订单状态、拒单原因、取消时间
@@ -471,12 +459,13 @@ public class OrderServiceImpl implements OrderService {
         Integer payStatus = ordersDB.getPayStatus();
         if (payStatus == 1) {
             //用户已支付，需要退款
-            String refund = weChatPayUtil.refund(
-                    ordersDB.getNumber(),
-                    ordersDB.getNumber(),
-                    new BigDecimal(0.01),
-                    new BigDecimal(0.01));
-            log.info("申请退款：{}", refund);
+  //         String refund = weChatPayUtil.refund(
+//                    ordersDB.getNumber(),
+//                    ordersDB.getNumber(),
+//                    new BigDecimal(0.01),
+//                    new BigDecimal(0.01));
+//                    log.info("申请退款：{}", refund);
+            log.info("申请退款：");
         }
 
         // 管理端取消订单需要退款，根据订单id更新订单状态、取消原因、取消时间
@@ -553,5 +542,40 @@ public class OrderServiceImpl implements OrderService {
 
         //通过websocket向客户端浏览器推送消息
         webSocketServer.sendToAllClient(JSON.toJSONString(map));
+    }
+
+    /**
+     * 骑手端分页查询
+     * @param riderPageQueryDTO
+     * @return
+     */
+    public PageResult pageQueryRider(RiderPageQueryDTO riderPageQueryDTO) {
+        int pageNum = riderPageQueryDTO.getPage() == 0 ? 1 : riderPageQueryDTO.getPage();
+        int pageSize = riderPageQueryDTO.getPageSize() == 0 ? 10 : riderPageQueryDTO.getPageSize();
+
+        PageHelper.startPage(pageNum, pageSize);
+
+        Page<Orders> page = orderMapper.pageQueryRider(riderPageQueryDTO);
+
+        return new PageResult(page.getTotal(), page.getResult());
+    }
+
+    public void grab(Long id, Long riderId) {
+        // 1. 根据id查询订单
+        Orders ordersDB = orderMapper.getById(id);
+
+        // 2. 校验：订单是否存在，且状态是否为待接单
+        if (ordersDB == null || ordersDB.getStatus() != Orders.CONFIRMED || ordersDB.getRiderId() != null) {
+            throw new OrderBusinessException("订单已被抢走或状态异常");
+        }
+
+        // 3. 更新订单：关联骑手ID，修改状态为“派送中”(4)
+        Orders orders = Orders.builder()
+                .id(id)
+                .riderId(riderId)
+                .status(Orders.DELIVERY_IN_PROGRESS) // 状态4
+                .build();
+
+        orderMapper.update(orders);
     }
 }

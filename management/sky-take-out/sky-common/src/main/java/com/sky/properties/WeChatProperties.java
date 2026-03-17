@@ -19,5 +19,7 @@ public class WeChatProperties {
     private String weChatPayCertFilePath; //平台证书
     private String notifyUrl; //支付成功的回调地址
     private String refundNotifyUrl; //退款成功的回调地址
+    private String riderAppid;   // 骑手端
+    private String riderSecret;  // 骑手端
 
 }

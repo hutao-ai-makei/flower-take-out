@@ -110,4 +110,20 @@ public interface OrderService {
      * @param id
      */
     void reminder(Long id);
+
+    /**
+     * 骑手分页查询订单
+     * @param riderPageQueryDTO
+     * @return
+     */
+    PageResult pageQueryRider(RiderPageQueryDTO riderPageQueryDTO);
+
+    /**
+     * 骑手抢单
+     * @param id
+     * @param riderId
+     */
+    void grab(Long id, Long riderId);
+
+
 }

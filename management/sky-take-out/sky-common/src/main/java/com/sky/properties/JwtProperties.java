@@ -22,5 +22,11 @@ public class JwtProperties {
     private String userSecretKey;
     private long userTtl;
     private String userTokenName;
+    /**
+     * 骑手端
+     */
+    private String riderSecretKey;
+    private long riderTtl;
+    private String riderTokenName;
 
 }
