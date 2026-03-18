@@ -1,11 +1,11 @@
 package com.sky.service;
 
 import com.sky.dto.*;
+import com.sky.entity.Orders;
 import com.sky.result.PageResult;
-import com.sky.vo.OrderPaymentVO;
-import com.sky.vo.OrderStatisticsVO;
-import com.sky.vo.OrderSubmitVO;
-import com.sky.vo.OrderVO;
+import com.sky.vo.*;
+
+import java.util.List;
 
 public interface OrderService {
     /**
@@ -125,5 +125,21 @@ public interface OrderService {
      */
     void grab(Long id, Long riderId);
 
+    /**
+     * 骑手任务
+     * @param riderId
+     * @param status
+     * @return
+     */
+    List<Orders> listRiderOrders(Long riderId, Integer status);
 
+    /**
+     * 骑手历史订单查询
+     * @param queryDTO
+     * @param riderId
+     * @return
+     */
+    PageResult pageQueryHistoryForRider(RiderPageQueryDTO queryDTO, Long riderId);
+
+    RiderOrdersVO getStatisticsByRiderId(Long riderId);
 }

@@ -9,6 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -96,6 +97,22 @@ public interface OrderMapper {
      */
     Page<Orders> pageQueryRider(RiderPageQueryDTO riderPageQueryDTO);
 
-    @Update("update orders set status = #{orderStatus}, pay_status = #{orderPaidStatus}, checkout_time = #{checkOutTime} where `number` = #{orderNumber}")
-    void updateStatus(Integer orderStatus, Integer orderPaidStatus, LocalDateTime checkOutTime, String orderNumber);
+    /**
+     * 根据骑手ID和状态查询订单
+     */
+    @Select("select * from orders where rider_id = #{riderId} and status = #{status} order by order_time desc")
+    List<Orders> listByRiderIdAndStatus(Long riderId, Integer status);
+
+    /**
+     * 根据骑手ID和状态统计订单数量
+     */
+    @Select("select count(id) from orders where rider_id = #{riderId} and status = #{status}")
+    Integer countByRiderIdAndStatus(Long riderId, Integer status);
+
+    /**
+     * 统计骑手配送费总额
+     * @param riderId 骑手ID
+     * @param beginTime 开始时间（如果传null则统计全部历史）
+     */
+    BigDecimal sumIncomeByRiderId(Long riderId, LocalDateTime beginTime);
 }

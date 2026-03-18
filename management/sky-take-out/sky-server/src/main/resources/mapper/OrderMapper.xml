@@ -69,6 +69,7 @@
         </where>
         order by order_time desc
     </select>
+
     <select id="sumByMap" resultType="java.lang.Double">
         select sum(amount) from orders
         <where>
@@ -83,6 +84,7 @@
             </if>
         </where>
     </select>
+
     <select id="countByMap" resultType="java.lang.Integer">
         select count(id) from orders
         <where>
@@ -97,6 +99,7 @@
             </if>
         </where>
     </select>
+
     <select id="getSalesTop10" resultType="com.sky.dto.GoodsSalesDTO">
         select od.name,sum(od.number) number
         from order_detail od,orders o
@@ -121,5 +124,16 @@
             and rider_id is null
         </where>
         order by order_time desc
+    </select>
+
+    <select id="sumIncomeByRiderId" resultType="java.math.BigDecimal">
+        select sum(amount) from orders
+        <where>
+            and rider_id = #{riderId}
+            and status = 5
+            <if test="beginTime != null">
+                and checkout_time &gt;= #{beginTime}
+            </if>
+        </where>
     </select>
 </mapper>

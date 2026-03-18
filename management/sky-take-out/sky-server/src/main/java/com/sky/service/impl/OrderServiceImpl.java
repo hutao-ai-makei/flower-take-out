@@ -15,10 +15,7 @@ import com.sky.mapper.*;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.utils.WeChatPayUtil;
-import com.sky.vo.OrderPaymentVO;
-import com.sky.vo.OrderStatisticsVO;
-import com.sky.vo.OrderSubmitVO;
-import com.sky.vo.OrderVO;
+import com.sky.vo.*;
 import com.sky.websocket.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -28,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -577,5 +575,50 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         orderMapper.update(orders);
+    }
+
+    public List<Orders> listRiderOrders(Long riderId, Integer status) {
+        // 构造查询条件
+        OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
+        ordersPageQueryDTO.setRiderId(riderId);
+        ordersPageQueryDTO.setStatus(status);
+
+        // 这里可以复用你现有的通用查询 mapper
+        // 或者直接写一个新的查询方法
+        return orderMapper.listByRiderIdAndStatus(riderId, status);
+    }
+
+    public PageResult pageQueryHistoryForRider(RiderPageQueryDTO riderPageQueryDTO, Long riderId) {
+        // 1. 设置分页参数
+        PageHelper.startPage(riderPageQueryDTO.getPage(), riderPageQueryDTO.getPageSize());
+
+        // 2. 构造通用的 OrdersPageQueryDTO (确保你已经在这个类里加了 riderId 字段)
+        OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
+        ordersPageQueryDTO.setRiderId(riderId);
+        ordersPageQueryDTO.setStatus(Orders.COMPLETED); // 只查已完成
+
+        // 3. 调用通用 Mapper 查询
+        Page<Orders> page = (Page<Orders>) orderMapper.pageQuery(ordersPageQueryDTO);
+
+        // 4. 封装返回结果
+        return new PageResult(page.getTotal(), page.getResult());
+    }
+
+    public RiderOrdersVO getStatisticsByRiderId(Long riderId) {
+        // 1. 统计累计完成订单数
+        Integer totalCount = orderMapper.countByRiderIdAndStatus(riderId, Orders.COMPLETED);
+
+        // 2. 统计累计收入 (所有状态为已完成的订单配送费之和)
+        BigDecimal totalIncome = orderMapper.sumIncomeByRiderId(riderId, null);
+
+        // 3. 统计今日收入 (状态为已完成 且 结账时间为今天的订单)
+        LocalDateTime beginOfDay = LocalDateTime.now().with(LocalTime.MIN); // 今天的 00:00:00
+        BigDecimal todayIncome = orderMapper.sumIncomeByRiderId(riderId, beginOfDay);
+
+        return RiderOrdersVO.builder()
+                .orderCount(totalCount)
+                .totalIncome(totalIncome != null ? totalIncome : BigDecimal.ZERO)
+                .todayIncome(todayIncome != null ? todayIncome : BigDecimal.ZERO)
+                .build();
     }
 }

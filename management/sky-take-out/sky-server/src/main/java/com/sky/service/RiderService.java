@@ -2,7 +2,10 @@ package com.sky.service;
 
 import com.sky.dto.RiderLoginDTO;
 import com.sky.dto.RiderRegisterDTO;
+import com.sky.entity.Orders;
 import com.sky.entity.Rider;
+
+import java.util.List;
 
 public interface RiderService {
 
@@ -19,4 +22,6 @@ public interface RiderService {
      * @param riderRegisterDTO
      */
     void register(RiderRegisterDTO riderRegisterDTO);
+
+
 }
