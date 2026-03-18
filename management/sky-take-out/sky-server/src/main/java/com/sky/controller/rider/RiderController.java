@@ -115,7 +115,7 @@ public class RiderController {
      * 查询骑手当前配送中的订单
      * @return
      */
-    @GetMapping("/order/current")
+    @GetMapping("/common/order/current")
     @ApiOperation("查询配送中订单")
     public Result<List<Orders>> currentOrder() {
         // 1. 从 ThreadLocal 获取当前骑手 ID
@@ -135,7 +135,7 @@ public class RiderController {
      * @param pageSize
      * @return
      */
-    @GetMapping("/order/history")
+    @GetMapping("/common/order/history")
     @ApiOperation("查询历史订单")
     public Result<PageResult> historyOrder(int page, int pageSize) {
         Long riderId = BaseContext.getCurrentId();
@@ -157,7 +157,7 @@ public class RiderController {
      * 骑手结算中心数据统计
      * @return
      */
-    @GetMapping("/order/statistics")
+    @GetMapping("/common/order/statistics")
     @ApiOperation("结算中心数据统计")
     public Result<RiderOrdersVO> statistics() {
         Long riderId = BaseContext.getCurrentId();

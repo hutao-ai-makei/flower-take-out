@@ -121,7 +121,7 @@
             <if test="status != null">
                 and status = #{status}
             </if>
-            and rider_id is null
+            and rider_id =#{riderId}
         </where>
         order by order_time desc
     </select>
