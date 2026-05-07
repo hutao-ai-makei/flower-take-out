@@ -1,0 +1,108 @@
+page {
+  background-color: #f7f8fa;
+  height: 100%;
+}
+
+.money-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 导航栏 */
+.custom-nav-bar {
+  background-color: #ff4d4f;
+  color: #ffffff;
+  position: fixed;
+  top: 0; width: 100%; z-index: 100;
+}
+.status-bar-placeholder { height: 50rpx; }
+.nav-content { height: 88rpx; display: flex; align-items: center; justify-content: space-between; padding: 0 30rpx; }
+.back-btn { display: flex; align-items: center; font-size: 30rpx; min-width: 150rpx; }
+.nav-title { font-size: 34rpx; font-weight: bold; flex: 1; text-align: center; }
+.nav-right-placeholder { min-width: 150rpx; }
+
+/* 资产看板 */
+.dashboard {
+  margin-top: calc(138rpx + 30rpx); /* 预留导航栏高度 */
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  background: linear-gradient(135deg, #ff4d4f, #ff7875); /* 红色渐变背景 */
+  border-radius: 20rpx;
+  padding: 50rpx 30rpx;
+  color: #ffffff;
+  box-shadow: 0 8rpx 20rpx rgba(255, 77, 79, 0.3);
+}
+
+.total-title {
+  font-size: 28rpx;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.total-amount {
+  font-size: 76rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20rpx;
+  margin-bottom: 50rpx;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-bottom: 10rpx;
+}
+
+.stats-val {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.divider {
+  width: 2rpx;
+  height: 50rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 操作区 */
+.action-area {
+  padding: 80rpx 40rpx;
+}
+
+.withdraw-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1aad19; /* 微信绿 */
+  color: #ffffff;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 90rpx;
+  padding: 0;
+  margin: 0
+}
+
+.tips {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 30rpx;
+}

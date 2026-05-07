@@ -1,0 +1,88 @@
+page {
+  background-color: #f7f8fa;
+  height: 100%;
+}
+
+.history-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 导航栏直接复用 mytask 的逻辑 */
+.custom-nav-bar {
+  background-color: #ff4d4f;
+  color: #ffffff;
+  position: fixed;
+  top: 0; width: 100%; z-index: 100;
+}
+.status-bar-placeholder { height: 50rpx; }
+.nav-content { height: 88rpx; display: flex; align-items: center; justify-content: space-between; padding: 0 30rpx; }
+.back-btn { display: flex; align-items: center; font-size: 30rpx; min-width: 150rpx; }
+.nav-title { font-size: 34rpx; font-weight: bold; flex: 1; text-align: center; }
+.nav-right-placeholder { min-width: 150rpx; }
+
+.history-scroll-view {
+  flex: 1;
+  margin-top: 138rpx; 
+}
+
+.content-wrapper { padding: 20rpx; }
+
+/* 历史卡片样式：更简洁 */
+.history-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.03);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.order-time { font-size: 24rpx; color: #999; }
+.status-done { font-size: 24rpx; color: #52c41a; }
+
+.card-mid {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx dashed #eee;
+}
+
+.address-text { font-size: 28rpx; color: #333; font-weight: 500; }
+.order-no { font-size: 22rpx; color: #ccc; margin-top: 8rpx; }
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+}
+
+.income-tag {
+  font-size: 24rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.price { font-size: 32rpx; color: #333; font-weight: bold; }
+
+.loading-tips {
+  text-align: center;
+  padding: 30rpx;
+  color: #ccc;
+  font-size: 24rpx;
+}
+
+.empty-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30vh;
+}
+.empty-tips { margin-top: 20rpx; color: #ccc; font-size: 28rpx; }

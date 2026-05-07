@@ -1,0 +1,50 @@
+<view class="history-page">
+  <view class="custom-nav-bar">
+    <view class="status-bar-placeholder"></view>
+    <view class="nav-content">
+      <view class="back-btn" bindtap="backToMy">
+        <text class="back-icon">←</text>
+        <text>个人中心</text>
+      </view>
+      <view class="nav-title">历史订单</view>
+      <view class="nav-right-placeholder"></view>
+    </view>
+  </view>
+
+  <scroll-view 
+    scroll-y 
+    class="history-scroll-view"
+    bindscrolltolower="onReachBottom"
+  >
+    <view class="content-wrapper">
+      <block wx:if="{{historyList.length > 0}}">
+        <view class="history-card" wx:for="{{historyList}}" wx:key="id">
+          <view class="card-top">
+            <text class="order-time">{{item.orderTime}}</text>
+            <text class="status-done">已完成</text>
+          </view>
+          
+          <view class="card-mid">
+            <view class="address-box">
+              <text class="address-text">{{item.address}}</text>
+            </view>
+            <view class="order-no">单号：{{item.number}}</view>
+          </view>
+
+          <view class="card-bottom">
+            <view class="income-tag">配送收入</view>
+            <view class="price">￥{{item.amount}}</view>
+          </view>
+        </view>
+        
+        <view class="loading-tips" wx:if="{{historyList.length < total}}">正在加载更多...</view>
+        <view class="loading-tips" wx:else>没有更多订单了</view>
+      </block>
+
+      <view wx:else class="empty-holder">
+        <icon type="search" size="70" color="#e0e0e0"></icon>
+        <text class="empty-tips">还没有完成过订单，加油哦！</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

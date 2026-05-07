@@ -1,0 +1,204 @@
+/* 页面背景 */
+.page-container {
+
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 70px 12px 12px 12px;
+}
+
+/* 顶部布局：左右横向 */
+.top-overview {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  margin-top: calc(env(safe-area-inset-top) + 15px);
+  align-items: stretch;
+}
+
+/* 骑手卡片 (左) */
+.rider-card {
+  width: 48%;
+  background: linear-gradient(135deg, #ff4d4f, #cf1322);
+  border-radius: 12px;
+  padding: 12px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(207, 19, 34, 0.2);
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.rider-name {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.center-link {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* 统计卡片 (右) */
+.stats-card {
+  width: 48%;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 30px;
+  background-color: #eee;
+}
+
+/* 订单区域容器 */
+.order-section {
+  padding: 20rpx 30rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-header .title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.count-badge {
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+}
+
+/* 订单卡片样式 */
+.order-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-left {
+  flex: 1;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.address-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.loc-dot {
+  width: 14rpx;
+  height: 14rpx;
+  background: #52c41a;
+  border-radius: 50%;
+  margin-top: 12rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.address-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-right: 8rpx;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.price-num {
+  font-size: 40rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+/* 抢单按钮 */
+.grab-btn-new {
+  background: linear-gradient(135deg, #ff4d4f, #cf1322);
+  color: #fff;
+  width: 140rpx !important;
+  height: 70rpx;
+  line-height: 70rpx;
+  border-radius: 35rpx;
+  font-size: 28rpx;
+  padding: 0;
+  margin-left: 20rpx;
+}
+
+/* 空状态样式 */
+.empty-wrap {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-txt {
+  font-size: 28rpx;
+  color: #999;
+}

@@ -1,0 +1,29 @@
+<view class="my-container">
+  <view class="back-home-btn" bindtap="backToHome">
+    <text class="back-icon">←</text>
+    <text>任务大厅</text>
+  </view>
+  <view class="user-header">
+    <view class="user-avatar">R</view>
+    <view class="user-name">外卖骑手</view>
+  </view>
+
+  <view class="menu-list">
+  <view class="menu-item" bindtap="goToMyTask">
+    <text>配送中任务</text>
+    <text class="arrow">></text>
+  </view>
+  
+  <view class="menu-item" bindtap="goToHistory">
+    <text>历史订单</text>
+    <text class="arrow">></text>
+  </view>
+  
+  <view class="menu-item" bindtap="goToMoney">
+    <text>结算中心</text>
+    <text class="arrow">></text>
+  </view>
+</view>
+
+  <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+</view>

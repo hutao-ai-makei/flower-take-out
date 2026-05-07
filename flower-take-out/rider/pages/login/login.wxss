@@ -1,0 +1,76 @@
+/* 复用注册页的高级渐变背景 */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff1f2 0%, #fee2e2 100%); 
+}
+
+/* 登录卡片设计 */
+.login-box {
+  width: 85%;
+  padding: 80rpx 40rpx;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(248, 113, 113, 0.1);
+}
+
+/* 标题美化 */
+.title {
+  font-size: 46rpx;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 80rpx;
+  color: #c2410c;
+  letter-spacing: 4rpx;
+}
+
+/* 输入框升级为圆角卡片式 */
+.input {
+  height: 110rpx;
+  background-color: #f9fafb;
+  border: 2rpx solid #f3f4f6;
+  border-radius: 55rpx;
+  margin-bottom: 40rpx;
+  padding: 0 40rpx;
+  font-size: 32rpx;
+  color: #1f2937;
+  transition: all 0.3s;
+}
+
+/* 聚焦高亮 */
+.input:focus {
+  border-color: #fecaca;
+  background-color: #fff;
+  box-shadow: 0 0 15rpx rgba(254, 202, 202, 0.3);
+}
+
+/* 登录按钮：改用鲜艳的粉红/红色渐变 */
+.login-btn {
+  height: 110rpx;
+  line-height: 110rpx;
+  background: linear-gradient(90deg, #fb7185 0%, #e11d48 100%); 
+  color: white !important;
+  border-radius: 55rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 60rpx;
+  box-shadow: 0 8rpx 20rpx rgba(225, 29, 72, 0.2);
+  padding: 0;
+}
+
+/* 跳转链接美化 */
+.reg-link {
+  text-align: center;
+  color: #4b5563;
+  font-size: 28rpx;
+  margin-top: 50rpx;
+}
+
+.reg-link text {
+  color: #e11d48;
+  font-weight: 600;
+  margin-left: 10rpx;
+  text-decoration: underline;
+}

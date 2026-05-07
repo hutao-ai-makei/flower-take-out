@@ -1,0 +1,53 @@
+.my-container {
+  position: relative; /* 必须设为 relative，方便按钮定位 */
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.back-home-btn {
+  position: absolute;
+  /* top: calc(env(safe-area-inset-top) + 10px); 自动适配刘海屏高度 */
+  top:50px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2); /* 半透明背景，适配各种底色 */
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  z-index: 100;
+  backdrop-filter: blur(4px); /* 背景模糊，更有质感 */
+}
+
+.back-icon {
+  margin-right: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.user-header {
+  background: linear-gradient(135deg, #ff4d4f, #cf1322);
+  height: 350rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.user-avatar {
+  width: 120rpx; height: 120rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 60rpx;
+  line-height: 120rpx; text-align: center;
+  font-size: 50rpx; font-weight: bold;
+}
+.menu-list { margin-top: 20rpx; background: #fff; }
+.menu-item {
+  display: flex; justify-content: space-between;
+  padding: 30rpx; border-bottom: 1rpx solid #eee;
+  font-size: 30rpx; color: #333;
+}
+.logout-btn {
+  margin: 60rpx 30rpx; background: #fff; color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+}

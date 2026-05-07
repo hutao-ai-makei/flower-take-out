@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="login-box">
+    <view class="title">鲜花外送 · 骑手端</view>
+    <input class="input" type="number" placeholder="请输入手机号" bindinput="onPhoneInput" />
+    <input class="input" password placeholder="请输入密码" bindinput="onPasswordInput" />
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+    <view class="reg-link" bindtap="navToRegister">没有账号？<text>立即申请入驻</text></view>
+  </view>
+</view>

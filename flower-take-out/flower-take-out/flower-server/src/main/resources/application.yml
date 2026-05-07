@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${flower.datasource.driver-class-name}
+      url: jdbc:mysql://${flower.datasource.host}:${flower.datasource.port}/${flower.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${flower.datasource.username}
+      password: ${flower.datasource.password}
+  redis:
+    host: ${flower.redis.host}
+    port: ${flower.redis.port}
+    password: ${flower.redis.password}
+    database: ${flower.redis.database}
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.flower.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      flower:
+        mapper: debug
+        service: info
+        controller: info
+
+flower:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: itcast
+    # 设置jwt过期时间
+    admin-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: flower
+    user-ttl: 7200000
+    user-token-name: authentication
+    # 骑手端jwt生成配置
+    rider-secret-key: rider
+    rider-ttl: 7200000
+    rider-token-name: authentication
+  alioss:
+    endpoint: ${flower.alioss.endpoint}
+    access-key-id: ${flower.alioss.access-key-id}
+    access-key-secret: ${flower.alioss.access-key-secret}
+    bucket-name: ${flower.alioss.bucket-name}
+  wechat:
+    appid: ${flower.wechat.appid}
+    secret: ${flower.wechat.secret}
+      # 骑手端小程序配置
+    riderAppid: ${flower.wechat.riderAppid}
+    riderSecret: ${flower.wechat.riderSecret}
+      #商户资质
+#    mchid: ${flower.WeChat.mchid}
+#    mch-serial-no: ${flower.wechat.mch-serial-no}
+#    private-key-file-path: ${flower.wechat.private-key-file-path}
+#    api-v3-key: ${flower.wechat.api-v3-key}
+#    we-chat-pay-cert-file-path: ${flower.wechat.we-chat-pay-cert-file-path}
+#    notify-url: ${flower.wechat.notify-url}
+#    refund-notify-url: ${flower.wechat.refund-notify-url}
+
+  shop:
+    address: 山东省临沂市平邑县莲花山路23号
+  baidu:
+    ak: oXA27wXTDOWQGox5BwIH2c3Rz23k2zE5
+
+
+
+

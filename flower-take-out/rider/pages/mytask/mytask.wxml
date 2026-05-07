@@ -1,0 +1,51 @@
+<view class="mytask-page">
+  <view class="custom-nav-bar">
+    <view class="status-bar-placeholder"></view>
+    
+    <view class="nav-content">
+      <view class="back-btn" bindtap="navToMy">
+        <text class="back-icon">←</text>
+        <text>个人中心</text>
+      </view>
+      <view class="nav-title">配送中任务 ({{taskList.length}})</view>
+      <view class="nav-right-placeholder"></view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="task-scroll-view">
+    <view class="content-wrapper">
+      <block wx:if="{{taskList.length > 0}}">
+        <view class="task-card" wx:for="{{taskList}}" wx:key="id">
+          <view class="card-header">
+            <text class="order-no">单号：{{item.number}}</text>
+            <view class="status-tag">配送中</view>
+          </view>
+          
+          <view class="card-body">
+            <view class="info-row">
+              <image class="icon" src="/images/location_icon.png" mode="aspectFit"></image>
+              <text class="address-text">{{item.address}}</text>
+            </view>
+            <view class="info-row">
+              <image class="icon" src="/images/phone_icon.png" mode="aspectFit"></image>
+              <text class="phone-text">{{item.phone}}</text>
+            </view>
+          </view>
+
+          <view class="card-footer">
+            <view class="income-info">
+              预计收入 <text class="price">￥{{item.amount}}</text>
+            </view>
+            <button class="finish-btn" bindtap="onFinish" data-id="{{item.id}}">确认送达</button>
+          </view>
+        </view>
+      </block>
+
+      <view wx:else class="empty-holder">
+        <icon type="info" size="70" color="#e0e0e0"></icon>
+        <text class="empty-tips">暂无正在配送的任务</text>
+        <button class="grab-btn" bindtap="goToIndex">去抢单</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

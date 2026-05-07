@@ -1,0 +1,29 @@
+flower:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: flower_take_out
+    username: ${FLOWER_DATASOURCE_USERNAME:root}
+    password: ${FLOWER_DATASOURCE_PASSWORD:}
+  WeChat:
+    appid: ${FLOWER_WECHAT_APPID:}
+    secret: ${FLOWER_WECHAT_SECRET:}
+    mchid: ${FLOWER_WECHAT_MCHID:test}
+    mch-serial-no: ${FLOWER_WECHAT_MCH_SERIAL_NO:test}
+    private-key-file-path: ${FLOWER_WECHAT_PRIVATE_KEY_FILE_PATH:test}
+    we-chat-pay-cert-file-path: ${FLOWER_WECHAT_PAY_CERT_FILE_PATH:test}
+    notify-url: ${FLOWER_WECHAT_NOTIFY_URL:http://localhost/test}
+    refund-notify-url: ${FLOWER_WECHAT_REFUND_NOTIFY_URL:http://localhost/test}
+    rider-appid: ${FLOWER_WECHAT_RIDER_APPID:}
+    rider-secret: ${FLOWER_WECHAT_RIDER_SECRET:}
+  alioss:
+    endpoint: ${FLOWER_ALIOSS_ENDPOINT:oss-cn-qingdao.aliyuncs.com}
+    access-key-id: ${FLOWER_ALIOSS_ACCESS_KEY_ID:}
+    access-key-secret: ${FLOWER_ALIOSS_ACCESS_KEY_SECRET:}
+    bucket-name: ${FLOWER_ALIOSS_BUCKET_NAME:flower-take-out}
+  redis:
+    host: localhost
+    port: 6379
+    password: ${FLOWER_REDIS_PASSWORD:}
+    database: 10

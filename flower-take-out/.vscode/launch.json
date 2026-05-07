@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug FlowerApplication (flower-server)",
+      "request": "launch",
+      "mainClass": "com.flower.FlowerApplication",
+      "projectName": "flower-server",
+      "cwd": "${workspaceFolder}/flower-take-out/flower-server",
+      "console": "internalConsole"
+    }
+  ]
+}
+

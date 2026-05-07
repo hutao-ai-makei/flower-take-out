@@ -1,0 +1,57 @@
+<view class="page-container">
+  <view class="top-overview">
+    <view class="rider-card">
+      <view class="rider-header">
+        <view class="avatar-circle">R</view>
+        <view class="status-dot"></view>
+      </view>
+      <view class="rider-info">
+        <view class="rider-name">你好，准时达骑手</view>
+        <view class="center-link"bindtap="navToMy">个人中心 </view>
+      </view>
+    </view>
+
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-num">0</text>
+        <text class="stat-label">今日已抢</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">0.00</text>
+        <text class="stat-label">预计收入</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-section">
+    <view class="section-header">
+      <text class="title">待抢新单</text>
+      <text class="count-badge" wx:if="{{orderList.length > 0}}">{{orderList.length}}</text>
+    </view>
+
+    <block wx:if="{{orderList.length > 0}}">
+      <view class="order-card" wx:for="{{orderList}}" wx:key="id">
+        <view class="card-left">
+          <view class="order-no">单号：{{item.number}}</view>
+          <view class="address-row">
+            <view class="loc-dot"></view>
+            <text class="address-text">{{item.address || '详细地址缺失'}}</text>
+          </view>
+          <view class="price-row">
+            <text class="price-label">预计收入</text>
+            <text class="price-symbol">￥</text>
+            <text class="price-num">{{item.amount}}</text>
+          </view>
+        </view>
+        <view class="card-right">
+          <button class="grab-btn-new" bindtap="handleGrab" data-id="{{item.id}}">抢单</button>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-wrap" wx:else>
+      <view class="empty-icon"></view>
+      <text class="empty-txt">暂无新订单，稍后再来吧</text>
+    </view>
+  </view> </view> 
